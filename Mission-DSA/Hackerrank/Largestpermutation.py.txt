@@ -1,0 +1,21 @@
+def largestPermutation(k, arr):
+    n = len(arr)
+    pos = {val: idx for idx, val in enumerate(arr)}
+    
+    for i in range(n):
+        if k == 0:
+            break
+        correct_val = n - i
+        if arr[i] != correct_val:
+            idx_to_swap = pos[correct_val]
+            pos[arr[i]] = idx_to_swap
+            pos[correct_val] = i
+            arr[i], arr[idx_to_swap] = arr[idx_to_swap], arr[i]
+            k -= 1
+    return arr
+
+if __name__ == "__main__":
+    n, k = map(int, input().split())
+    arr = list(map(int, input().split()))
+    res = largestPermutation(k, arr)
+    print(*res)

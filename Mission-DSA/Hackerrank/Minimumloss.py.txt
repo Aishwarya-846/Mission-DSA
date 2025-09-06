@@ -1,0 +1,19 @@
+def minimumLoss(prices):
+    n = len(prices)
+    price_index = {p: i for i, p in enumerate(prices)}
+    prices_sorted = sorted(prices, reverse=True)
+    
+    min_loss = float('inf')
+    for i in range(n - 1):
+        high = prices_sorted[i]
+        low = prices_sorted[i + 1]
+        if price_index[high] < price_index[low]:
+            loss = high - low
+            if loss < min_loss:
+                min_loss = loss
+    return min_loss
+
+if __name__ == "__main__":
+    n = int(input())
+    prices = list(map(int, input().split()))
+    print(minimumLoss(prices))
